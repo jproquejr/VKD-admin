@@ -1,0 +1,60 @@
+@import "tailwindcss";
+
+/* TARGETED MOBILE LANDSCAPE FIX
+   Activates ONLY on short screens (max-height: 500px)
+*/
+@media (orientation: landscape) and (max-height: 500px) {
+  /* 1. Tighten Global Padding */
+  main {
+    padding: 0.5rem !important;
+  }
+
+  /* 2. Shrink Headers & Titles */
+  header {
+    margin-bottom: 0.5rem !important;
+  }
+
+  h2, .text-2xl, .text-3xl, .text-4xl {
+    font-size: 1.25rem !important;
+    line-height: 1 !important;
+  }
+
+  /* 3. Global Card & Spacing Reduction */
+  .p-4, .p-5, .p-6, .p-8 {
+    padding: 0.75rem !important;
+  }
+
+  .space-y-6, .space-y-8 {
+    margin-top: 0.25rem !important;
+    gap: 0.5rem !important;
+  }
+
+  /* 4. Sticky Table Columns (Context Guard)
+     Pins Item Name to left and Action to right during horizontal scroll
+  */
+  table th:first-child, 
+  table td:first-child {
+    position: sticky !important;
+    left: 0 !important;
+    background-color: white !important;
+    z-index: 20 !important;
+    box-shadow: 2px 0 5px -2px rgba(0,0,0,0.1);
+    border-right: 1px solid #f1f5f9;
+  }
+
+  table th:last-child, 
+  table td:last-child {
+    position: sticky !important;
+    right: 0 !important;
+    background-color: white !important;
+    z-index: 20 !important;
+    box-shadow: -2px 0 5px -2px rgba(0,0,0,0.1);
+    border-left: 1px solid #f1f5f9;
+  }
+
+  /* 5. Modal/Popup Safety */
+  .fixed.inset-0 > div {
+    max-height: 95vh !important;
+    overflow-y: auto !important;
+  }
+}
